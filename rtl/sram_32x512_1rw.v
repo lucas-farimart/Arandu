@@ -15,8 +15,8 @@ module sram_32x512_1rw(
   parameter ADDR_WIDTH = 9 ;
   parameter RAM_DEPTH = 1 << ADDR_WIDTH;
   // FIXME: This delay is arbitrary.
-  parameter DELAY = 8;
-  parameter VERBOSE = 1 ; // Set to 0 to only display warnings
+  parameter DELAY = 7;
+  parameter VERBOSE = 0 ; // Set to 0 to only display warnings
   parameter T_HOLD = 2 ;  // Delay to hold dout value after posedge. Value is arbitrary
 
 `ifdef USE_POWER_PINS
@@ -31,6 +31,8 @@ module sram_32x512_1rw(
   output [DATA_WIDTH-1:0] dout0;
 
   reg [DATA_WIDTH-1:0]    mem [0:RAM_DEPTH-1];
+
+  initial $readmemh("../data_mem/network.hex",mem);
 
   reg  csb0_reg;
   reg  web0_reg;

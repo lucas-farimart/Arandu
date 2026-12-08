@@ -29,7 +29,7 @@ module tb_sram_subsystem;
     logic [DATA_W-1:0] rdata_o;
 
     //==============================================================
-    // Geracao de Clock (500MHz)
+    // Geracao de Clock 
     //==============================================================
     initial begin
         clk = 1'b0;
@@ -56,17 +56,18 @@ module tb_sram_subsystem;
         .rdata_o  ( rdata_o  )
     );
 
-    //==============================================================
-    //   _____       _     ___                                
-    //  |_   _|__ __| |_  / __| ___ __ _ _  _ ___ _ _  __ ___ 
-    //    | |/ -_|_-<  _| \__ \/ -_) _` | || / -_) ' \/ _/ -_)
-    //    |_|\___/__/\__| |___/\___\__, |\_,_\___|_||_\__\___|         
-    //=============================== |_| ==========================
+    //=========================================================================
+    //          _____       _     ___                                
+    //         |_   _|__ __| |_  / __| ___ __ _ _  _ ___ _ _  __ ___ 
+    //           | |/ -_|_-<  _| \__ \/ -_) _` | || / -_) ' \/ _/ -_)
+    //           |_|\___/__/\__| |___/\___\__, |\_,_\___|_||_\__\___|         
+    //====================================== |_| ==============================
     initial begin
+        
         // Inicializacao
         rstn   = 1'b0;
         enb_i  = 1'b0;
-        size_i = 4'd4; // Burst de 4 palavras
+        size_i = 4'd3; // Burst de 4 palavras
 
         // Aplicacao de Reset
         $display("[%0t] Aplicando Reset...", $time);
@@ -76,31 +77,22 @@ module tb_sram_subsystem;
 
         // Iniciar leitura em burst
         $display("[%0t] Iniciando leitura em burst (size=%0d)...", $time, size_i);
-        enb_i = 1'b1;
+        enb_i = 1'b1; #2ns;
+        enb_i = 1'b0;
 
-        // NOTA IMPORTANTE: No RTL fornecido, quando USE_SRAM está definido, 
-        // o sinal valid_o foi amarrado em '0' (always_comb valid_o = '0;).
-        // Para contornar isso e sincronizar a leitura, usamos o rdata_o.
-        // O mux de saida tem '1 (0xFFFFFFFF) como default. Quando o FSM entra 
-        // nos estados GET_RSP, rdata_o assume o valor da memoria (ex: 'x').
-        
-        $display("[%0t] Aguardando FSM entrar nos estados de GET_RSP...", $time);
-        wait(rdata_o !== 32'hFFFFFFFF);
-        
         $display("[%0t] Dados da SRAM comecando a sair. Capturando burst...", $time);
-        
+
         // Captura as 4 palavras do burst
-        for (int i = 0; i < size_i; i++) begin
+        for (int i = 0; i < 20; i++) begin
             @(posedge clk);
-            $display("[%0t] Palavra %0d - rdata_o: %h", $time, i, rdata_o);
+            $display("[%0t] valid_o = %0b | rdata_o : %h", $time, valid_o, rdata_o);
         end
 
-        // Finaliza a requisicao
-        enb_i = 1'b0;
-        
-        #50ns;
-        $display("[%0t] Teste concluido com sucesso \n", $time);
-        $finish(2);
+        #10ns;
+        $display("\n[%0t] Teste concluido com sucesso \n", $time);
+        $finish(0);
     end
+
+    initial #100ns $finish(2);
 
 endmodule

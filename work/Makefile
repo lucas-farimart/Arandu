@@ -107,6 +107,7 @@ sram-sub:
 	clear
 	@echo "Running SRAM memory subsystem simulation..."
 	$(XRUN) $(XRUN_FLAGS) \
+	-gui \
 	-f ./lists/sram-sub.lst \
 	-top tb_sram_subsystem \
 	+define+USE_SRAM

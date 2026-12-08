@@ -1,5 +1,5 @@
 xrun(64): 23.09-s003: (c) Copyright 1995-2023 Cadence Design Systems, Inc.
-TOOL:	xrun(64)	23.09-s003: Started on Nov 09, 2026 at 21:50:35 -03
+TOOL:	xrun(64)	23.09-s003: Started on Dec 08, 2026 at 12:01:17 -03
 xrun
 	-sv
 	-64
@@ -21,103 +21,45 @@ xrun
 		../rtl/mem_actvs.sv
 		../rtl/arandu_core.sv
 		../tb/tb_core.sv
-Recompiling... reason: unable to stat '/./home/lucas.martins/workspace/arandu/rtl/fsm_gpt.sv'.
-file: ../tb/tb_core.sv
-	module worklib.tb_core:sv
-		errors: 0, warnings: 0
+Recompiling... reason: unable to stat '/./home/lucas.martins/workspace/arandu/rtl/neuron.sv'.
 		Caching library 'worklib' ....... Done
 	Elaborating the design hierarchy:
 		Caching library 'worklib' ....... Done
-	Top level design units:
-		neuron_int8
-		npu_32b
-		tb_core
-	Building instance overlay tables: .................... Done
-	Generating native compiled code:
-		worklib.sram_32x512_1rw:v <0x3f6277a5>
-			streams:   3, words:  4402
-		worklib.fp32_add:sv <0x7b721d76>
-			streams:   1, words:  3955
-		worklib.dq:v <0x7ab8c8bf>
-			streams:   4, words:  2271
-		worklib.dq:v <0x14a65234>
-			streams:   4, words:  3425
-		worklib.dq:v <0x1ee412de>
-			streams:   4, words:  1867
-		worklib.dq:v <0x04ab7b52>
-			streams:   4, words:  1523
-		worklib.dq:v <0x70026dc9>
-			streams:   4, words:  1948
-		worklib.dq:v <0x76cbdae3>
-			streams:   4, words:  1532
-		worklib.dq:v <0x6a4d0445>
-			streams:   4, words:  1566
-		worklib.dq:v <0x53d152aa>
-			streams:   4, words:  1625
-		worklib.dq:v <0x23ab4c8b>
-			streams:   4, words:  1346
-		worklib.dq:v <0x45a74490>
-			streams:   4, words:  1741
-		worklib.dq:v <0x1be22444>
-			streams:   4, words:  1741
-		worklib.dq:v <0x386d50de>
-			streams:   4, words:  1741
-		worklib.dq:v <0x7d7a934e>
-			streams:   4, words:  1458
-		worklib.dq:v <0x4dd37372>
-			streams:   4, words:  1741
-		worklib.dq:v <0x05637366>
-			streams:   4, words:  1494
-		worklib.dq:v <0x63fbc46c>
-			streams:   4, words:  1777
-		worklib.dq:v <0x29134053>
-			streams:   4, words:  1519
-		worklib.dq:v <0x502ae34e>
-			streams:   4, words:  1609
-		worklib.dq:v <0x02927fb5>
-			streams:   4, words:  3632
-		worklib.dq:v <0x2611431f>
-			streams:   4, words:  3377
-		worklib.mul:v <0x08842c97>
-			streams: 293, words: 92790
-		worklib.neuron_fp32:sv <0x7793d3a9>
-			streams:  11, words:  3032
-		worklib.tb_core:sv <0x134444f8>
-			streams:  15, words: 17766
-		worklib.neuron:sv <0x7e3fd22c>
-			streams:   7, words:  1992
-		worklib.npu_32b:sv <0x5e61a088>
-			streams:   5, words:  1565
-		worklib.booth_radix4:sv <0x3826ce52>
-			streams:  12, words:  6051
-		worklib.neuron_int8:sv <0x248f9750>
-			streams:   7, words:  1800
-		worklib.npu_fp32:sv <0x4a835000>
-			streams:  11, words:  4962
-		worklib.mem_weights:sv <0x0fd870fe>
-			streams:   2, words:   866
-		worklib.mem_actvs:sv <0x26f7a6c1>
-			streams:   3, words:  2203
-		worklib.sram_subsystem:sv <0x311b83fb>
-			streams:  28, words: 10966
-		worklib.arandu_core:sv <0x255d0957>
-			streams:  13, words:  5274
-	Building instance specific data structures.
-        .rstn         ( rstn         ),
-                           |
-xmelab: *W,CSINFI (../rtl/arandu_core.sv,92|27): implicit wire has no fanin (tb_core.DUT.rstn).
-	Loading native compiled code:     .................... Done
-	Design hierarchy summary:
-		                  Instances  Unique
-		Modules:                202      15
-		Registers:              806     129
-		Scalar wires:          2392       -
-		Vectored wires:        1588       -
-		Always blocks:          394      43
-		Initial blocks:           5       5
-		Cont. assignments:     1316     890
-		Pseudo assignments:     193       -
-		Process Clocks:         239       6
-		Simulation timescale:  10ps
-	Writing initial simulation snapshot: worklib.neuron_int8:sv
-TOOL:	xrun(64)	23.09-s003: Exiting on Nov 09, 2026 at 21:50:36 -03  (total: 00:00:01)
+        .clk          ( clk          ),
+           |
+xmelab: *E,CUVPOM (../tb/tb_core.sv,76|11): Port name 'clk' of instance 'tb_core.DUT' is invalid or has multiple connections and the instantiated module is defined in file '/home/lucas.martins/workspace/Arandu/rtl/arandu_core.sv'.
+        .size_i       ( size_i       ),
+              |
+xmelab: *E,CUVPOM (../tb/tb_core.sv,80|14): Port name 'size_i' of instance 'tb_core.DUT' is invalid or has multiple connections and the instantiated module is defined in file '/home/lucas.martins/workspace/Arandu/rtl/arandu_core.sv'.
+        .DEPTH        ( DEPTH       ),
+             |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,60|13): The name 'DEPTH' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .SYS_CLOCK    ( SYS_CLOCK   ),
+                 |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,62|17): The name 'SYS_CLOCK' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .MEM_LATENCY  ( MEM_LATENCY ),
+                   |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,63|19): The name 'MEM_LATENCY' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .V_TIME       ( V_TIME      )
+              |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,64|14): The name 'V_TIME' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+    clk_quadrature clk_ph_gen (
+                            |
+xmelab: *E,CUVMUR (../rtl/sram_subsystem.sv,70|28): instance 'tb_core.DUT@arandu_core<module>.ACTV@mem_actvs<module>.ACTV_SRAM0@sram_subsystem<module>.clk_ph_gen' of design unit 'clk_quadrature' is unresolved in 'worklib.sram_subsystem:sv'.
+        .DEPTH        ( DEPTH       ),
+             |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,81|13): The name 'DEPTH' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .SYS_CLOCK    ( SYS_CLOCK   ),
+                 |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,83|17): The name 'SYS_CLOCK' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .MEM_LATENCY  ( MEM_LATENCY ),
+                   |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,84|19): The name 'MEM_LATENCY' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+        .V_TIME       ( V_TIME      )
+              |
+xmelab: *W,CUVUKP (../rtl/mem_actvs.sv,85|14): The name 'V_TIME' is not declared in the instantiated module (defined at ../rtl/sram_subsystem.sv,11).
+    clk_quadrature clk_ph_gen (
+                            |
+xmelab: *E,CUVMUR (../rtl/sram_subsystem.sv,70|28): instance 'tb_core.DUT@arandu_core<module>.ACTV@mem_actvs<module>.ACTV_SRAM1@sram_subsystem<module>.clk_ph_gen' of design unit 'clk_quadrature' is unresolved in 'worklib.sram_subsystem:sv'.
+xrun: *E,ELBERR: Error (*E) or soft error (*SE) occurred during elaboration (status 1), exiting.
+TOOL:	xrun(64)	23.09-s003: Exiting on Dec 08, 2026 at 12:01:18 -03  (total: 00:00:01)

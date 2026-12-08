@@ -16,10 +16,14 @@ module mem_weights #(
     parameter time MEM_LATENCY = 8ns,
     parameter time V_TIME      = 2ns
 )(
-    input  logic               clk,
+    input  logic               sys_clk,
+    input  logic               core_clk,
     input  logic               rstn,
     input  logic               enb_i,
-    input  logic [3:0]         size_i,
+    input  logic               mode_i,
+    input  logic               we_i,
+    input  logic [ADDR_W-1:0]  addr_i,
+    input  logic [DATA_W-1:0]  wdata_i,
     output logic [NEURONS-1:0] valid_o,
     output logic [DATA_W-1:0]  rdata_o [NEURONS]
 );
@@ -37,12 +41,16 @@ module mem_weights #(
             .SYS_CLOCK    ( SYS_CLOCK   ),
             .MEM_LATENCY  ( MEM_LATENCY ),
             .V_TIME       ( V_TIME      )
-        ) SRAM (
-            .clk          ( clk         ),
+        ) WEIGHT_SRAM (
+            .sys_clk      ( sys_clk     ),
+            .core_clk     ( core_clk    ),
             .rstn         ( rstn        ),
             .enb_i        ( enb_i       ),
-            .size_i       ( size_i      ),
-            .valid_o      ( valid_o[j]  ),
+            .mode_i       ( mode_i      ),
+            .we_i         ( we_i        ),
+            .addr_i       ( addr_i      ),
+            .wdata_i      ( wdata_i     ),
+            .vld_o        ( valid_o[j]  ),
             .rdata_o      ( rdata_o[j]  )
         );
     end

@@ -1,12 +1,11 @@
 ../rtl/booth_radix4.sv
 ../rtl/fp32_add.sv
 ../rtl/mul.v
+../rtl/clk_quadrature.sv
 
 ../rtl/sram_32x512_1rw.v
 
-../rtl/neuron_int8.sv
 ../rtl/neuron_fp32.sv
-../rtl/npu_int8.sv
 ../rtl/npu_fp32.sv
 
 ../rtl/sram_subsystem.sv

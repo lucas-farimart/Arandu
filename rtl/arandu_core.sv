@@ -9,17 +9,13 @@
 //=====================================================================
 
 module arandu_core #(
-    parameter int  NEURONS     = 4,    
-    parameter int  MUL_LAT     = 9,
-    parameter int  ADDR_W      = 9,
-    parameter int  DATA_W      = 32,
-    parameter int  WORD_W      = 4*DATA_W, // 128
-    parameter int  DEPTH       = 512,
-    parameter int  MAX_SIZE    = 4,
-    parameter time SYS_CLOCK   = 2ns,
-    parameter time MEM_LATENCY = 8ns,
-    parameter time V_TIME      = 2ns
-)(
+    parameter int  NEURONS  = 4,    
+    parameter int  MAX_SIZE = 4,
+    parameter int  MUL_LAT  = 9,
+    parameter int  ADDR_W   = 13,
+    parameter int  DATA_W   = 32,
+    parameter int  WORD_W   = 4*DATA_W // 128
+) (
     input  logic              sys_clk,
     input  logic              core_clk,
     input  logic              rst_n,
@@ -42,6 +38,7 @@ module arandu_core #(
     logic  [DATA_W-1:0]  actv_rdata;
     logic  [DATA_W-1:0]  actv_wdata;
 
+    logic  [NEURONS-1:0] we_w;
     logic  [NEURONS-1:0] weight_valid;
     logic  [NEURONS-1:0] npu_valids;    
     logic  actv_valid;
@@ -49,7 +46,7 @@ module arandu_core #(
     logic  npu_o_valid;
 
     always_comb weight_wdata = wdata_i;
-    always_comb actv_wdata   = wdata_i;
+    // always_comb actv_wdata   = wdata_i;
 
     //=========================================================
     //  NPU INSTANCE
@@ -64,6 +61,7 @@ module arandu_core #(
 
     npu_fp32 #(
         .DATA_W       ( DATA_W  ),
+        .NEURONS      ( NEURONS ),
         .MUL_LAT      ( MUL_LAT )
     ) NPU (
         .clk          ( core_clk       ),
@@ -82,17 +80,13 @@ module arandu_core #(
     //=========================================================
     mem_weights #(
         .NEURONS      ( NEURONS      ),
-        .ADDR_W       ( ADDR_W       ),
-        .DATA_W       ( DATA_W       ),
-        .DEPTH        ( DEPTH        ),
         .MAX_SIZE     ( MAX_SIZE     ),
-        .SYS_CLOCK    ( SYS_CLOCK    ),
-        .MEM_LATENCY  ( MEM_LATENCY  ),
-        .V_TIME       ( V_TIME       )
+        .ADDR_W       ( ADDR_W       ),
+        .DATA_W       ( DATA_W       )
     ) WEIGHT (
         .sys_clk      ( sys_clk      ),
         .core_clk     ( core_clk     ),
-        .rstn         ( rstn         ),
+        .rstn         ( rst_n        ),
         .enb_i        ( enb_i        ),
         .mode_i       ( mode_i       ),
         .we_i         ( we_i         ),
@@ -106,26 +100,22 @@ module arandu_core #(
     //  Activation Memory
     //=========================================================
     mem_actvs #(
-        .ADDR_W      ( ADDR_W      ),
-        .DATA_W      ( DATA_W      ),
-        .DEPTH       ( DEPTH       ),
-        .MAX_SIZE    ( MAX_SIZE    ),
-        .SYS_CLOCK   ( SYS_CLOCK   ),
-        .MEM_LATENCY ( MEM_LATENCY ),
-        .V_TIME      ( V_TIME      )
+        .MAX_SIZE    ( MAX_SIZE     ),
+        .ADDR_W      ( ADDR_W-2     ),
+        .DATA_W      ( DATA_W       )
     ) ACTV (
-        .sys_clk     ( sys_clk     ),
-        .core_clk    ( core_clk    ),
-        .rstn        ( rstn        ),
-        .selx_i      ( actv_selx_i ),
-        .sely_i      ( actv_sely_i ),
-        .enb_i       ( enb_i       ),
-        .mode_i      ( mode_i      ),
-        .we_i        ( we_i        ),
-        .addr_i      ( addr_i      ),
-        .wdata_i     ( actv_wdata  ),
-        .rdata_o     ( actv_rdata  ),
-        .valid_o     ( actv_valid  )
+        .sys_clk     ( sys_clk      ),
+        .core_clk    ( core_clk     ),
+        .rstn        ( rst_n        ),
+        .selx_i      ( actv_selx_i  ),
+        .sely_i      ( actv_sely_i  ),
+        .enb_i       ( enb_i        ),
+        .mode_i      ( mode_i       ),
+        .we_i        ( we_i         ),
+        .addr_i      ( addr_i[10:0] ),
+        .wdata_i     ( actv_wdata   ),
+        .rdata_o     ( actv_rdata   ),
+        .valid_o     ( actv_valid   )
     );
 
 

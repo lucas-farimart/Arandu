@@ -65,7 +65,7 @@ module sram_subsystem #(
     end
 
     //==========================================================
-    //  Defasagem do clock lento (sys_clk)
+    //  Quadratura do clock rapido
     //==========================================================
     clk_quadrature clk_ph_gen (
         .clk_4x   ( core_clk      ),

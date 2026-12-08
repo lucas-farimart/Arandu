@@ -7,13 +7,9 @@
 //================================================================
 
 module mem_actvs #(
-    parameter int  ADDR_W      = 9,
-    parameter int  DATA_W      = 32,
-    parameter int  DEPTH       = 512,
-    parameter int  MAX_SIZE    = 4,
-    parameter time SYS_CLOCK   = 2ns,
-    parameter time MEM_LATENCY = 8ns,
-    parameter time V_TIME      = 2ns
+    parameter int  MAX_SIZE = 4,
+    parameter int  ADDR_W   = 11,
+    parameter int  DATA_W   = 32
 )(
     input  logic              sys_clk,
     input  logic              core_clk,
@@ -55,13 +51,9 @@ module mem_actvs #(
     //  Memory Arrangement
     //===================================================
     sram_subsystem #(
-        .ADDR_W       ( ADDR_W      ),
-        .DATA_W       ( DATA_W      ),
-        .DEPTH        ( DEPTH       ),
         .MAX_SIZE     ( MAX_SIZE    ),
-        .SYS_CLOCK    ( SYS_CLOCK   ),
-        .MEM_LATENCY  ( MEM_LATENCY ),
-        .V_TIME       ( V_TIME      )
+        .ADDR_W       ( ADDR_W      ),
+        .DATA_W       ( DATA_W      )
     ) ACTV_SRAM0 (
         .sys_clk      ( sys_clk     ),
         .core_clk     ( core_clk    ),
@@ -76,13 +68,9 @@ module mem_actvs #(
     );
 
     sram_subsystem #(
-        .ADDR_W       ( ADDR_W      ),
-        .DATA_W       ( DATA_W      ),
-        .DEPTH        ( DEPTH       ),
         .MAX_SIZE     ( MAX_SIZE    ),
-        .SYS_CLOCK    ( SYS_CLOCK   ),
-        .MEM_LATENCY  ( MEM_LATENCY ),
-        .V_TIME       ( V_TIME      )
+        .ADDR_W       ( ADDR_W      ),
+        .DATA_W       ( DATA_W      )
     ) ACTV_SRAM1 (
         .sys_clk      ( sys_clk     ),
         .core_clk     ( core_clk    ),

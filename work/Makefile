@@ -99,7 +99,6 @@ core-sram:
 	@mkdir -p $(WAVE_DIR)
 	@echo "Running Arandu CORE with SRAMs (GUI)..."
 	$(XRUN) $(XRUN_FLAGS) \
-	+define+USE_SRAM \
 	-f ./lists/core.lst \
 	-top tb_core -gui 
 

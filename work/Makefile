@@ -6,7 +6,7 @@ TOP        = tb_neurons
 BUILD_DIR  = xcelium.d
 WAVE_DIR   = waves
 XRUN       = xrun
-XRUN_FLAGS = -sv -64 -access +rwc -timescale 1ns/1ns
+XRUN_FLAGS = -sv -64 -access +rwc -timescale 1ns/10ps
 WAVE_FLAGS = -input waves.tcl # ainda nao existe 
 
 # Alvo padrao
@@ -94,13 +94,21 @@ elab-core:
 	-elaborate \
 	-f ./lists/core.lst 
 
+mem-weights:
+	clear
+	@mkdir -p $(WAVE_DIR)
+	@echo "Running Weight Memory Subsystem (GUI)..."
+	$(XRUN) $(XRUN_FLAGS) \
+	-f ./lists/mem_weights.lst \
+	-top tb_mem_weights
+
 core-sram:
 	clear
 	@mkdir -p $(WAVE_DIR)
 	@echo "Running Arandu CORE with SRAMs (GUI)..."
 	$(XRUN) $(XRUN_FLAGS) \
 	-f ./lists/core.lst \
-	-top tb_core -gui 
+	-top tb_core -gui
 
 sram-sub:
 	clear

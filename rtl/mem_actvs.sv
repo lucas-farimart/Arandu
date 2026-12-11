@@ -8,7 +8,7 @@
 
 module mem_actvs #(
     parameter int  MAX_SIZE = 4,
-    parameter int  ADDR_W   = 11,
+    parameter int  ADDR_W   = 13,
     parameter int  DATA_W   = 32
 )(
     input  logic              sys_clk,

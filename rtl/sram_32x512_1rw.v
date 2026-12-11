@@ -15,9 +15,9 @@ module sram_32x512_1rw(
   parameter ADDR_WIDTH = 9 ;
   parameter RAM_DEPTH = 1 << ADDR_WIDTH;
   // FIXME: This delay is arbitrary.
-  parameter DELAY = 7;
   parameter VERBOSE = 0 ; // Set to 0 to only display warnings
-  parameter T_HOLD = 2 ;  // Delay to hold dout value after posedge. Value is arbitrary
+  parameter DELAY = 8;
+  parameter T_HOLD = 8 ;  // Delay to hold dout value after posedge. Value is arbitrary
 
 `ifdef USE_POWER_PINS
   inout vdd;

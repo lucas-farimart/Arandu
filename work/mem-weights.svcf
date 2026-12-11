@@ -1,6 +1,6 @@
-# SimVision Command Script (Thu Dec 10 21:21:04 -03 2026)
+# SimVision Command Script (Fri Dec 11 09:00:07 -03 2026)
 #
-# Version 23.09.s003
+# Version 24.09.s001
 #
 # You can restore this configuration with:
 #
@@ -21,16 +21,16 @@ preferences set toolbar-txe_waveform_navigate-WaveWindow {
   shown 1
   position -row 2 -pos 3
 }
+preferences set waveform-print-variables all
+preferences set waveform-print-time range
 preferences set expand-attributes begin_time
 preferences set plugin-enable-svdatabrowser-new 1
+preferences set cursorctl-dont-show-sync-warning 1
 preferences set toolbar-Windows-WatchWindow {
   usual
   shown 0
 }
-preferences set toolbar-Search-Console {
-  usual
-  position -anchor e
-}
+preferences set waveform-print-paper {A4 (210mm x 297mm)}
 preferences set toolbar-txe_waveform_toggle-WaveWindow {
   usual
   position -pos 1
@@ -41,13 +41,13 @@ preferences set toolbar-txe_waveform_view-WaveWindow {
   shown 1
   position -row 2 -pos 4 -anchor e
 }
-preferences set standard-methodology-filtering 1
 preferences set plugin-enable-interleaveandcompare 0
 preferences set plugin-enable-waveformfrequencyplot 0
 preferences set toolbar-SimControl-WatchWindow {
   usual
   shown 0
 }
+preferences set waveform-print-colors {Color on white}
 preferences set toolbar-Windows-WaveWindow {
   usual
   position -pos 2
@@ -60,14 +60,19 @@ preferences set toolbar-TimeSearch-WatchWindow {
   usual
   shown 0
 }
+preferences set standard-methodology-filtering 1
+preferences set toolbar-Search-Console {
+  usual
+  position -anchor e
+}
 
 #
 # PPE data
 #
 array set dbNames ""
 set dbNames(realName1) [database require waves  -hints {
-	file ./waves.shm/waves-1.trn
-	file /home/lucas.martins/workspace/Arandu/work/waves.shm/waves-1.trn
+	file ./waves.shm/waves.trn
+	file /home/aluno/works/Arandu/work/waves.shm/waves.trn
 }]
 #
 # Groups
@@ -88,11 +93,7 @@ group set -comment {}
 group clear 0 end
 
 group insert \
-    [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.mode_i}]} ] \
-    [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.enb_i}]} ] \
-    [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.enb_r}]} ] \
     [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.we[3:0]}]} ] \
-    [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.wdata_i[31:0]}]} ] \
     [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.wdata[0:3]}]} ] \
     [subst  {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.rdata_o[31:0]}]} ]
 group using WEIGHTS_1
@@ -119,8 +120,8 @@ mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor or
 #
 # Waveform windows
 #
-if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x981+0+27}] != ""} {
-    window geometry "Waveform 1" 1920x981+0+27
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x1011+0+0}] != ""} {
+    window geometry "Waveform 1" 1920x1011+0+0
 }
 window target "Waveform 1" on
 waveform using {Waveform 1}
@@ -165,17 +166,12 @@ set id [waveform add -cdivider divider]
 set id [waveform add -signals [subst  {
 	{$dbNames(realName1)::[format {tb_weight.DUT.we_w[3:0]}]}
 	} ]]
-waveform hierarchy collapse $id
 set id [waveform add -signals [subst  {
 	{$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.vld_o}]}
 	} ]]
 set id [waveform add -cdivider divider]
 set id [waveform add -signals [subst  {
 	{$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.clk_mem[3:0]}]}
-	} ]]
-waveform hierarchy expand $id
-set id [waveform add -signals [subst  {
-	{$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.req[3:0]}]}
 	} ]]
 waveform hierarchy expand $id
 set id [waveform add -cdivider divider]
@@ -185,17 +181,10 @@ waveform format $groupId0 -namecolor #00ff99
 set gpGlist0 [waveform hierarchy contents $groupId0]
 set gpID0 [lindex $gpGlist0 0]
 foreach {name attrs} [subst  {
-    {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.mode_i}]} {-color #00ff99 -namecolor #ffffff}
-    {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.enb_i}]} {-color #00ff99 -namecolor #ffffff}
-    {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.enb_r}]} {-color #00ff99 -namecolor #ffffff}
     {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.we[3:0]}]} {-color #00ff99 -namecolor #ffffff}
-    {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.wdata_i[31:0]}]} {-color #00ff99 -namecolor #ffffff}
     {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.wdata[0:3]}]} {-color #00ff99 -namecolor #ffffff}
     {$dbNames(realName1)::[format {tb_weight.DUT.weight_gen[0].WEIGHT_SRAM.rdata_o[31:0]}]} {-color #00ff99 -namecolor #ffffff}
 }] childcmds {
-    {}
-    {}
-    {}
     {
         set id $gpID0
         waveform hierarchy expand $id
@@ -209,15 +198,11 @@ foreach {name attrs} [subst  {
         waveform format $id2 -color #00ff99
         waveform hierarchy collapse $id
     }
+    {
+        set id $gpID0
+        waveform hierarchy collapse $id
+    }
     {}
-    {
-        set id $gpID0
-        waveform hierarchy collapse $id
-    }
-    {
-        set id $gpID0
-        waveform hierarchy collapse $id
-    }
 } {
     set expected [ join [waveform signals -format fullpath $gpID0] ]
     if {[string equal $name $expected] || $name == "cdivider"} {
@@ -288,7 +273,7 @@ foreach {name attrs} [subst  {
 }
 
 
-waveform xview limits 2077000ps 2150000ps
+waveform xview limits 0 2586000ps
 
 #
 # Waveform Window Links

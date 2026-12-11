@@ -382,9 +382,13 @@ module tb_mem_weights;
         cmp_mem();                                         // leitura nao pode alterar SRAM
 
         // ---------------- Resultado -----------------------------------------
-        $display("== %0d verificacoes, %0d erro(s) ==", checks, errors);
+        $display("\n====================================="); 
+        $display(" %0d Verificacoes", checks);
+        $display(" %0d Erro(s)",      errors);
+        $display("-------------------------------------");
         if (errors == 0) $display("TESTE PASSOU");
         else             $display("TESTE FALHOU");
+        $display("=====================================\n");
         $finish;
     end
 

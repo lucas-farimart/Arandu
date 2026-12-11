@@ -6,7 +6,7 @@ TOP        = tb_neurons
 BUILD_DIR  = xcelium.d
 WAVE_DIR   = waves
 XRUN       = xrun
-XRUN_FLAGS = -sv -64 -access +rwc -timescale 1ns/10ps
+XRUN_FLAGS = -sv -64 -access +rwc -timescale 1ns/1ns
 WAVE_FLAGS = -input waves.tcl # ainda nao existe 
 
 # Alvo padrao
@@ -100,7 +100,7 @@ mem-weights:
 	@echo "Running Weight Memory Subsystem (GUI)..."
 	$(XRUN) $(XRUN_FLAGS) \
 	-f ./lists/mem_weights.lst \
-	-top tb_mem_weights
+	-top tb_weight -gui
 
 core-sram:
 	clear

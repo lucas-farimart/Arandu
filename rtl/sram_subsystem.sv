@@ -47,7 +47,8 @@ module sram_subsystem #(
 
     always_ff @(posedge core_clk or negedge rstn) begin
         if (!rstn) enb_r <= 0;
-        else       enb_r <= enb_i && ~(CS_LAT==IDLE_LAT); 
+        else       enb_r <= enb_i; 
+        // else       enb_r <= enb_i && ~(CS_LAT==IDLE_LAT); 
     end
 
     //==========================================================
@@ -154,12 +155,12 @@ module sram_subsystem #(
 
     always_comb begin
         case (CS_LAT)
-            IDLE_LAT: NS_LAT = (enb_i) ? DS0 : IDLE_LAT;
+            IDLE_LAT: NS_LAT = (enb_r) ? DS0 : IDLE_LAT;
             DS0:      NS_LAT = DS1;
             DS1:      NS_LAT = DS2;
             DS2:      NS_LAT = DS3;
             DS3:      NS_LAT = WORK;
-            WORK:     NS_LAT = (~enb_i) ? IDLE_LAT : WORK;
+            WORK:     NS_LAT = (~enb_r) ? IDLE_LAT : WORK;
             default:  NS_LAT = IDLE_LAT;
         endcase
     end  
